@@ -1,0 +1,18 @@
+import string
+def compute_category_percentage(filename, category):
+    with open(filename) as infile:
+        lines = infile.readlines()
+    idx = 0
+    oneLine = []
+    for line in lines:
+        if idx >= 3:
+            oneLine = line.split('-')
+            if oneLine[2] == 'G':
+                print('G')
+            elif oneLine[2] == 'C':
+                print('C')
+        idx += 1
+
+    return idx
+
+freqs = compute_category_percentage('receipt1.txt', 'G')
